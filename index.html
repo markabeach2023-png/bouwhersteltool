@@ -1,639 +1,249 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bouwherstel Pro</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:'Inter',system-ui,sans-serif;font-size:14px;background:#f0f2f5;color:#1a1a2e}
-.hidden{display:none!important}
-.topbar{height:56px;background:#0f1c2e;display:flex;align-items:center;gap:12px;padding:0 24px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-.top-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#1a73e8,#0d47a1);display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex-shrink:0}
-.top-name{color:#fff;font-weight:700;font-size:15px}
-.top-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
-.top-spacer{flex:1}
-.tbtn{height:34px;padding:0 14px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:opacity .15s;white-space:nowrap}
-.tbtn:hover{opacity:.85}
-.tbtn-blue{background:#1a73e8;color:#fff}
-.tbtn-out{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
-.tbtn-green{background:#34a853;color:#fff}
-.tbtn-red{background:#ea4335;color:#fff}
-.back-btn{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.7);font-size:13px;font-weight:500;cursor:pointer;padding:6px 10px;border-radius:8px;transition:all .15s}
-.back-btn:hover{color:#fff;background:rgba(255,255,255,.1)}
-.dash-wrap{max-width:1300px;margin:0 auto;padding:28px 24px}
-.dash-hero{background:linear-gradient(135deg,#0f1c2e,#1a3a5c);border-radius:20px;padding:28px 32px;margin-bottom:28px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 8px 32px rgba(0,0,0,.2)}
-.dash-hero h1{font-size:24px;font-weight:700;margin-bottom:6px}
-.dash-hero p{font-size:14px;color:rgba(255,255,255,.6)}
-.hero-stats{display:flex;gap:24px}
-.hstat{text-align:center}
-.hstat-num{font-size:28px;font-weight:700;color:#7dd3fc}
-.hstat-label{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px}
-.dash-section-title{font-size:13px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px}
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.proj-card{background:#fff;border-radius:16px;border:1px solid #e0e4ea;box-shadow:0 2px 12px rgba(0,0,0,.06);overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s}
-.proj-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.12);transform:translateY(-2px)}
-.proj-card-img{width:100%;height:160px;object-fit:cover;display:block}
-.proj-card-img-empty{width:100%;height:160px;background:linear-gradient(135deg,#1a3a5c,#0f1c2e);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:rgba(255,255,255,.4)}
-.proj-card-body{padding:16px}
-.proj-card-name{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
-.proj-card-loc{font-size:12px;color:#6b7280;margin-bottom:12px;display:flex;align-items:center;gap:4px}
-.proj-card-stats{display:flex;gap:10px}
-.pstat{flex:1;background:#f8f9fa;border-radius:8px;padding:8px 10px;text-align:center}
-.pstat-num{font-size:16px;font-weight:700}
-.pstat-label{font-size:10px;color:#9aa0a6;margin-top:1px}
-.pstat-open .pstat-num{color:#f5a623}
-.pstat-gereed .pstat-num{color:#34a853}
-.pstat-tot .pstat-num{color:#1a73e8}
-.proj-card-footer{padding:12px 16px;border-top:1px solid #f0f2f5;display:flex;justify-content:space-between;align-items:center}
-.proj-card-date{font-size:11px;color:#9aa0a6}
-.add-proj-card{background:#fff;border-radius:16px;border:2px dashed #d1d5db;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:all .2s;min-height:280px;color:#9aa0a6}
-.add-proj-card:hover{border-color:#1a73e8;color:#1a73e8;background:#f0f7ff}
-.detail-wrap{max-width:1300px;margin:0 auto;padding:24px}
-.sec-card{background:#fff;border-radius:16px;border:1px solid #e0e4ea;box-shadow:0 2px 12px rgba(0,0,0,.06);overflow:hidden;margin-bottom:20px}
-.sec-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #f0f2f5;gap:12px;flex-wrap:wrap}
-.sec-head h2{font-size:15px;font-weight:700}
-.sec-head p{font-size:12px;color:#6b7280;margin-top:2px}
-.sec-body{padding:18px}
-.map-wrap{position:relative;border-radius:12px;overflow:hidden;background:#e8eaed;border:1px solid #e0e4ea;aspect-ratio:16/7}
-.map-wrap img{width:100%;height:100%;object-fit:contain;display:block}
-.map-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#9aa0a6;pointer-events:none}
-.map-empty p{font-size:14px;font-weight:600}
-.map-empty span{font-size:12px}
-.balloons{position:absolute;inset:0;pointer-events:none}
-.balloon{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .15s}
-.balloon:hover{transform:translate(-50%,-100%) scale(1.15)}
-.balloon-head{min-width:30px;height:30px;padding:0 8px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;border:2.5px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.2)}
-.bh-open{background:#f5a623}
-.bh-gereed{background:#34a853}
-.bh-uitvoering{background:#1a73e8}
-.balloon-tail{width:2px;height:12px;margin:0 auto}
-.bt-open{background:linear-gradient(180deg,#f5a623,transparent)}
-.bt-gereed{background:linear-gradient(180deg,#34a853,transparent)}
-.bt-uitvoering{background:linear-gradient(180deg,#1a73e8,transparent)}
-.quad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.quad-card{border-radius:12px;border:1px solid #e0e4ea;overflow:hidden;background:#f8f9fa}
-.quad-label{padding:8px 12px;font-size:12px;font-weight:700;color:#5f6368;background:#fff;border-bottom:1px solid #e0e4ea;display:flex;align-items:center;justify-content:space-between}
-.quad-label span{font-size:11px;font-weight:500;color:#9aa0a6}
-.quad-map{position:relative;aspect-ratio:1/1;background:#e8eaed;cursor:crosshair;overflow:hidden}
-.quad-map img{position:absolute;object-fit:cover;width:200%;height:200%}
-.q0 img{left:0;top:0}
-.q1 img{left:-100%;top:0}
-.q2 img{left:0;top:-100%}
-.q3 img{left:-100%;top:-100%}
-.quad-markers{position:absolute;inset:0;pointer-events:none}
-.quad-click{position:absolute;inset:0;z-index:5;background:transparent}
-.qmarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:none;border:none;cursor:pointer;z-index:6}
-.qmarker-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .15s}
-.qmarker:hover .qmarker-circle{transform:scale(1.18)}
-.qc-open{background:#f5a623}
-.qc-gereed{background:#34a853}
-.qc-uitvoering{background:#1a73e8}
-.quad-empty-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9aa0a6;font-weight:600;pointer-events:none;text-align:center;padding:8px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:200;backdrop-filter:blur(4px)}
-.modal{background:#fff;border-radius:16px;width:min(580px,100%);max-height:92vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.22)}
-.modal.wide{width:min(920px,100%)}
-.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px 14px;border-bottom:1px solid #f0f2f5;position:sticky;top:0;background:#fff;z-index:2;border-radius:16px 16px 0 0}
-.mhead h3{font-size:16px;font-weight:700}
-.mclose{width:30px;height:30px;border-radius:8px;background:#f4f6f9;border:none;cursor:pointer;font-size:15px;color:#5f6368;display:grid;place-items:center}
-.mclose:hover{background:#e0e4ea}
-.mbody{padding:16px 20px}
-.mfoot{padding:12px 20px;border-top:1px solid #f0f2f5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;z-index:2;border-radius:0 0 16px 16px}
-.field{margin-bottom:14px}
-.flabel{display:block;font-size:12px;font-weight:600;color:#5f6368;margin-bottom:6px}
-.inp,.txta,.sel{width:100%;border:1px solid #d1d5db;border-radius:8px;font:inherit;outline:none;background:#fff;color:#1a1a2e;transition:border-color .15s}
-.inp,.sel{height:40px;padding:0 12px}
-.txta{min-height:80px;padding:10px 12px;resize:vertical}
-.inp:focus,.txta:focus,.sel:focus{border-color:#1a73e8}
-.fase-row{display:flex;border:1px solid #d1d5db;border-radius:10px;overflow:hidden;margin-bottom:12px}
-.ftab{flex:1;height:36px;background:#f8f9fa;border:none;font:inherit;font-size:12px;font-weight:600;color:#6b7280;cursor:pointer;border-right:1px solid #d1d5db;transition:all .15s}
-.ftab:last-child{border-right:none}
-.ftab.on{background:#1a73e8;color:#fff}
-.foto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.foto-item{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#f4f6f9;border:1px solid #e0e4ea}
-.foto-item img{width:100%;height:100%;object-fit:cover}
-.foto-del{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;border:none;cursor:pointer;font-size:12px;display:grid;place-items:center}
-.upload-lbl{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;background:#f4f6f9;border:1px solid #e0e4ea;color:#5f6368;font:inherit;font-size:12px;font-weight:600;cursor:pointer;margin-bottom:12px}
-.upload-lbl:hover{background:#e8eaed}
-.foto-empty{padding:14px;text-align:center;color:#9aa0a6;font-size:12px;border:1px dashed #d1d5db;border-radius:8px;margin-bottom:10px;grid-column:1/-1}
-.proj-foto-preview{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px;border:1px solid #e0e4ea}
-.proj-foto-empty{width:100%;height:100px;background:#f4f6f9;border-radius:10px;border:1px dashed #d1d5db;display:flex;align-items:center;justify-content:center;color:#9aa0a6;font-size:13px;margin-bottom:10px}
-.status-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600}
-.sp-open{background:#fff3e0;color:#c45e00}
-.sp-uit{background:#e3f2fd;color:#0d47a1}
-.sp-ger{background:#e8f5e9;color:#1b5e20}
-.toast{position:fixed;bottom:20px;right:20px;background:#1a1a2e;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:320px}
-.r-body{background:#fff;padding:16px;border-radius:10px;max-height:60vh;overflow:auto}
-.r-body h2{font-size:18px;margin-bottom:4px}
-.r-meta{font-size:12px;color:#6b7280;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e0e4ea}
-.r-ticket{border:1px solid #e0e4ea;border-radius:10px;padding:14px;margin-bottom:12px}
-.r-th{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:8px;flex-wrap:wrap}
-.r-th strong{font-size:13px}
-.r-desc{font-size:12px;color:#6b7280;margin-bottom:8px}
-.r-fase-title{font-size:11px;font-weight:700;color:#5f6368;margin:8px 0 5px;text-transform:uppercase;letter-spacing:.5px}
-.r-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.r-fotos img{width:100%;height:80px;object-fit:cover;border-radius:7px;border:1px solid #e0e4ea}
-@media(max-width:900px){.quad-grid{grid-template-columns:repeat(2,1fr)}.hero-stats{display:none}}
-@media(max-width:600px){.proj-grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-
-<div class="topbar">
-  <div class="top-logo" onclick="goHome()">
-    <div class="top-icon">BH</div>
-    <div class="top-name">Bouwherstel Pro</div>
-  </div>
-  <div class="top-spacer"></div>
-  <div id="topDash">
-    <button class="tbtn tbtn-blue" onclick="openNewProjModal()">+ Nieuw project</button>
-  </div>
-  <div id="topDetail" class="hidden" style="display:flex;gap:8px;align-items:center">
-    <div class="back-btn" onclick="goHome()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-      Alle projecten
-    </div>
-    <label class="tbtn tbtn-out" for="mapUpload" style="cursor:pointer">↑ Plattegrond</label>
-    <input type="file" id="mapUpload" accept="image/*" class="hidden">
-    <button class="tbtn tbtn-green" id="btnPdf">↓ PDF</button>
-  </div>
-</div>
-
-<div id="viewDash">
-  <div class="dash-wrap">
-    <div class="dash-hero">
-      <div>
-        <h1>Projecten overzicht</h1>
-        <p>Beheer al uw bouwherstel projecten op één plek</p>
-      </div>
-      <div class="hero-stats">
-        <div class="hstat"><div class="hstat-num" id="hsTotal">0</div><div class="hstat-label">Projecten</div></div>
-        <div class="hstat"><div class="hstat-num" id="hsMank">0</div><div class="hstat-label">Mankamenten</div></div>
-        <div class="hstat"><div class="hstat-num" id="hsOpen">0</div><div class="hstat-label">Open</div></div>
-        <div class="hstat"><div class="hstat-num" id="hsGer">0</div><div class="hstat-label">Gereed</div></div>
-      </div>
-    </div>
-    <div class="dash-section-title">Uw projecten</div>
-    <div class="proj-grid" id="projGrid"></div>
-  </div>
-</div>
-
-<div id="viewDetail" class="hidden">
-  <div class="detail-wrap">
-    <div class="sec-card">
-      <div class="sec-head">
-        <div>
-          <h2 id="detailTitle">Project</h2>
-          <p id="detailSub"></p>
-        </div>
-        <div id="detailStats" style="font-size:12px;color:#6b7280"></div>
-      </div>
-      <div class="sec-body">
-        <div class="map-wrap" id="mainMapWrap">
-          <img id="mainMapImg" class="hidden" alt="Plattegrond">
-          <div class="map-empty" id="mainMapEmpty">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-            <p>Nog geen plattegrond</p>
-            <span>Klik op "Plattegrond" rechtsboven</span>
-          </div>
-          <div class="balloons" id="balloonsLayer"></div>
-        </div>
-      </div>
-    </div>
-    <div class="sec-card">
-      <div class="sec-head">
-        <div>
-          <h2>Plattegrond in 4 delen</h2>
-          <p>Klik in een deel om een mankament te plaatsen · Klik op een marker om het dossier te openen</p>
-        </div>
-      </div>
-      <div class="sec-body">
-        <div class="quad-grid" id="quadGrid"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL NIEUW PROJECT -->
-<div class="overlay hidden" id="modalProj">
-  <div class="modal">
-    <div class="mhead"><h3>Nieuw project</h3><button class="mclose" data-close="modalProj">✕</button></div>
-    <div class="mbody">
-      <div class="field">
-        <label class="flabel">Projectfoto</label>
-        <div class="proj-foto-empty hidden" id="projFotoEmpty">Nog geen foto</div>
-        <img id="projFotoPreview" class="proj-foto-preview hidden" alt="">
-        <label class="upload-lbl" for="projFotoInput">↑ Foto uploaden</label>
-        <input type="file" id="projFotoInput" accept="image/*" class="hidden">
-      </div>
-      <div class="field"><label class="flabel">Projectnaam *</label><input id="inpProjName" class="inp" placeholder="Bijv. Pilot watergang Utrecht"></div>
-      <div class="field"><label class="flabel">Locatie</label><input id="inpProjLoc" class="inp" placeholder="Bijv. Utrecht"></div>
-    </div>
-    <div class="mfoot">
-      <div></div>
-      <div style="display:flex;gap:8px">
-        <button class="tbtn tbtn-out" data-close="modalProj">Annuleren</button>
-        <button class="tbtn tbtn-blue" id="btnCreateProj">Aanmaken</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL MANKAMENT -->
-<div class="overlay hidden" id="modalMank">
-  <div class="modal">
-    <div class="mhead">
-      <h3 id="mMankTitle">Mankament</h3>
-      <button class="mclose" data-close="modalMank">✕</button>
-    </div>
-    <div class="mbody">
-      <div class="field">
-        <label class="flabel">Fase — Bijlagen</label>
-        <div class="fase-row" id="faseTabs">
-          <button class="ftab on" data-fase="start">Start <span id="fc0"></span></button>
-          <button class="ftab" data-fase="middle">Midden <span id="fc1"></span></button>
-          <button class="ftab" data-fase="end">Einde <span id="fc2"></span></button>
-        </div>
-        <label class="upload-lbl" for="fotoUpload">↑ Foto's uploaden</label>
-        <input type="file" id="fotoUpload" accept="image/*" multiple class="hidden">
-        <div class="foto-grid" id="fotoGrid"></div>
-      </div>
-      <div class="field"><label class="flabel">Omschrijving</label><textarea id="inpMankDesc" class="txta" placeholder="Beschrijf het mankament..."></textarea></div>
-      <div class="field"><label class="flabel">Status</label>
-        <select id="inpMankStatus" class="sel">
-          <option value="Gecreëerd">🟡 Gecreëerd</option>
-          <option value="In uitvoering">🔵 In uitvoering</option>
-          <option value="Gereed">🟢 Gereed</option>
-        </select>
-      </div>
-    </div>
-    <div class="mfoot">
-      <button class="tbtn tbtn-red" id="btnDelMank">Verwijder</button>
-      <div style="display:flex;gap:8px">
-        <button class="tbtn tbtn-out" data-close="modalMank">Sluiten</button>
-        <button class="tbtn tbtn-blue" id="btnSaveMank">Opslaan</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL PDF -->
-<div class="overlay hidden" id="modalPdf">
-  <div class="modal wide">
-    <div class="mhead"><h3>PDF Rapport</h3><button class="mclose" data-close="modalPdf">✕</button></div>
-    <div class="mbody">
-      <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
-        <button class="tbtn tbtn-green" id="btnDlPdf">⬇ Download PDF</button>
-      </div>
-      <div class="r-body" id="rBody"></div>
-    </div>
-  </div>
-</div>
-
-<div class="toast hidden" id="toast"></div>
-
-<script>
-// ══ DATABASE ══
-const SK='bhpro_v5';
-function loadDB(){try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{projects:[]};}catch(e){return{projects:[]};}}
-function saveDB(){try{localStorage.setItem(SK,JSON.stringify(DB));}catch(e){toast('⚠️ Opslag vol — verwijder foto\'s om ruimte vrij te maken.');}}
-let DB=loadDB();
-let curProjId=null,curMankId=null,curFase='start',newProjFoto='';
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hidden'),2800);}
-function getProj(){return DB.projects.find(p=>p.id===curProjId)||null;}
-function getMank(){const p=getProj();return p?p.manks.find(m=>m.id===curMankId)||null:null;}
-function sc(s){return s==='Gereed'?'gereed':s==='In uitvoering'?'uitvoering':'open';}
-const QL=['Links boven','Rechts boven','Links onder','Rechts onder'];
-
-// ══ COMPRESSIE ══
-function compressImage(dataURL,maxW,maxH,quality){
-  return new Promise(resolve=>{
-    const img=new Image();
-    img.onload=()=>{
-      let w=img.width,h=img.height;
-      const ratio=Math.min(maxW/w,maxH/h,1);
-      w=Math.round(w*ratio);h=Math.round(h*ratio);
-      const c=document.createElement('canvas');
-      c.width=w;c.height=h;
-      c.getContext('2d').drawImage(img,0,0,w,h);
-      resolve(c.toDataURL('image/jpeg',quality));
-    };
-    img.src=dataURL;
-  });
-}
-
-// ══ VIEWS ══
-function goHome(){
-  curProjId=null;
-  document.getElementById('viewDash').classList.remove('hidden');
-  document.getElementById('viewDetail').classList.add('hidden');
-  document.getElementById('topDash').classList.remove('hidden');
-  document.getElementById('topDetail').classList.add('hidden');
-  renderDashboard();
-}
-function openProject(id){
-  curProjId=id;
-  document.getElementById('viewDash').classList.add('hidden');
-  document.getElementById('viewDetail').classList.remove('hidden');
-  document.getElementById('topDash').classList.add('hidden');
-  document.getElementById('topDetail').classList.remove('hidden');
-  renderDetail();
-}
-
-// ══ DASHBOARD ══
-function renderDashboard(){
-  const allM=DB.projects.reduce((a,p)=>a+p.manks.length,0);
-  const allO=DB.projects.reduce((a,p)=>a+p.manks.filter(m=>m.status==='Gecreëerd').length,0);
-  const allG=DB.projects.reduce((a,p)=>a+p.manks.filter(m=>m.status==='Gereed').length,0);
-  document.getElementById('hsTotal').textContent=DB.projects.length;
-  document.getElementById('hsMank').textContent=allM;
-  document.getElementById('hsOpen').textContent=allO;
-  document.getElementById('hsGer').textContent=allG;
-  const grid=document.getElementById('projGrid');
-  const cards=DB.projects.map(p=>{
-    const tot=p.manks.length;
-    const open=p.manks.filter(m=>m.status==='Gecreëerd').length;
-    const ger=p.manks.filter(m=>m.status==='Gereed').length;
-    const date=new Date(p.createdAt).toLocaleDateString('nl-NL',{day:'2-digit',month:'short',year:'numeric'});
-    const imgHtml=p.foto
-      ?`<img class="proj-card-img" src="${p.foto}" alt="${esc(p.name)}">`
-      :`<div class="proj-card-img-empty"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg><span style="font-size:11px">Geen foto</span></div>`;
-    return`<div class="proj-card" onclick="openProject('${p.id}')">
-      ${imgHtml}
-      <div class="proj-card-body">
-        <div class="proj-card-name">${esc(p.name)}</div>
-        <div class="proj-card-loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(p.location||'Geen locatie')}</div>
-        <div class="proj-card-stats">
-          <div class="pstat pstat-tot"><div class="pstat-num">${tot}</div><div class="pstat-label">Totaal</div></div>
-          <div class="pstat pstat-open"><div class="pstat-num">${open}</div><div class="pstat-label">Open</div></div>
-          <div class="pstat pstat-gereed"><div class="pstat-num">${ger}</div><div class="pstat-label">Gereed</div></div>
-        </div>
-      </div>
-      <div class="proj-card-footer"><span class="proj-card-date">Aangemaakt: ${date}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
-    </div>`;
-  }).join('');
-  const addCard=`<div class="add-proj-card" onclick="openNewProjModal()">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-    <span style="font-size:13px;font-weight:600">Nieuw project</span>
-  </div>`;
-  grid.innerHTML=cards+addCard;
-}
-
-// ══ DETAIL ══
-function renderDetail(){
-  const p=getProj();if(!p)return;
-  document.getElementById('detailTitle').textContent=p.name;
-  const ger=p.manks.filter(m=>m.status==='Gereed').length;
-  const open=p.manks.filter(m=>m.status==='Gecreëerd').length;
-  document.getElementById('detailSub').textContent=(p.location?p.location+' · ':'')+p.manks.length+' mankamenten';
-  document.getElementById('detailStats').innerHTML=
-    `<span style="margin-right:10px">Totaal: <strong>${p.manks.length}</strong></span>`+
-    `<span style="margin-right:10px;color:#c45e00">Open: <strong>${open}</strong></span>`+
-    `<span style="color:#1b5e20">Gereed: <strong>${ger}</strong></span>`;
-  renderMainMap();renderBalloons();renderQuads();
-}
-function renderMainMap(){
-  const p=getProj();
-  const img=document.getElementById('mainMapImg');
-  const empty=document.getElementById('mainMapEmpty');
-  if(p&&p.map){img.src=p.map;img.classList.remove('hidden');empty.classList.add('hidden');}
-  else{img.classList.add('hidden');empty.classList.remove('hidden');}
-}
-function renderBalloons(){
-  const layer=document.getElementById('balloonsLayer');
-  layer.innerHTML='';
-  const p=getProj();if(!p||!p.map)return;
-  p.manks.forEach((m,i)=>{
-    const btn=document.createElement('button');
-    btn.className='balloon';
-    btn.style.left=m.mx+'%';
-    btn.style.top=m.my+'%';
-    const s=sc(m.status);
-    btn.innerHTML=`<div class="balloon-head bh-${s}">${i+1}</div><div class="balloon-tail bt-${s}"></div>`;
-    btn.title=m.desc?m.desc.slice(0,60):`Mankament ${i+1}`;
-    btn.onclick=e=>{e.stopPropagation();openMankModal(m.id);};
-    layer.appendChild(btn);
-  });
-}
-function renderQuads(){
-  const grid=document.getElementById('quadGrid');
-  grid.innerHTML='';
-  const p=getProj();
-  for(let q=0;q<4;q++){
-    const manks=p?p.manks.filter(m=>m.quad===q):[];
-    const card=document.createElement('div');
-    card.className='quad-card';
-    card.innerHTML=`
-      <div class="quad-label">Deel ${q+1} — ${QL[q]}<span>${manks.length} punt${manks.length!==1?'en':''}</span></div>
-      <div class="quad-map q${q}" id="qmap${q}">
-        ${p&&p.map?`<img src="${p.map}" alt="Deel ${q+1}">`:' <div class="quad-empty-msg">Upload eerst plattegrond</div>'}
-        <div class="quad-markers" id="qm${q}"></div>
-        <div class="quad-click" id="qc${q}"></div>
-      </div>`;
-    grid.appendChild(card);
-    if(p&&p.map){
-      const ml=card.querySelector(`#qm${q}`);
-      manks.forEach(m=>{
-        const gi=p.manks.findIndex(x=>x.id===m.id);
-        const btn=document.createElement('button');
-        btn.className='qmarker';
-        btn.style.left=m.qx+'%';
-        btn.style.top=m.qy+'%';
-        btn.innerHTML=`<div class="qmarker-circle qc-${sc(m.status)}">${gi+1}</div>`;
-        btn.title=m.desc||`Mankament ${gi+1}`;
-        btn.onclick=e=>{e.stopPropagation();openMankModal(m.id);};
-        ml.appendChild(btn);
-      });
-      const cl=card.querySelector(`#qc${q}`);
-      cl.addEventListener('click',function(e){
-        const rect=this.getBoundingClientRect();
-        const qx=+((e.clientX-rect.left)/rect.width*100).toFixed(2);
-        const qy=+((e.clientY-rect.top)/rect.height*100).toFixed(2);
-        const mx=q%2===0?qx/2:50+qx/2;
-        const my=q<2?qy/2:50+qy/2;
-        const mank={id:uid(),quad:q,qx,qy,mx,my,desc:'',status:'Gecreëerd',photos:{start:[],middle:[],end:[]},createdAt:new Date().toISOString()};
-        p.manks.push(mank);
-        saveDB();renderDetail();
-        curMankId=mank.id;curFase='start';
-        openMankModal(mank.id);
-      });
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ontdek de creatieve workshops van SoulClap voor jongeren: Arabische letters, graffiti en AI-animatiefilms.">
+  <title>SoulClap — Creatieve workshops voor jongeren</title>
+  <style>
+    :root {
+      --ink: #181719;
+      --paper: #fffaf0;
+      --pink: #ff9dcc;
+      --green: #daff64;
+      --purple: #c8b7ff;
+      --line: 2px solid var(--ink);
     }
-  }
-}
 
-// ══ MANKAMENT MODAL ══
-function openMankModal(id){
-  curMankId=id;
-  const p=getProj();const m=getMank();if(!m)return;
-  const idx=p.manks.findIndex(x=>x.id===id);
-  document.getElementById('mMankTitle').textContent=`Mankament ${idx+1} — Deel ${m.quad+1} (${QL[m.quad]})`;
-  document.getElementById('inpMankDesc').value=m.desc||'';
-  document.getElementById('inpMankStatus').value=m.status||'Gecreëerd';
-  curFase='start';
-  document.querySelectorAll('.ftab').forEach(t=>t.classList.toggle('on',t.dataset.fase==='start'));
-  updateFaseCounts();renderFotoGrid();
-  document.getElementById('modalMank').classList.remove('hidden');
-}
-function updateFaseCounts(){
-  const m=getMank();if(!m)return;
-  document.getElementById('fc0').textContent=m.photos.start.length?`(${m.photos.start.length})`:'';
-  document.getElementById('fc1').textContent=m.photos.middle.length?`(${m.photos.middle.length})`:'';
-  document.getElementById('fc2').textContent=m.photos.end.length?`(${m.photos.end.length})`:'';
-}
-function renderFotoGrid(){
-  const m=getMank();const grid=document.getElementById('fotoGrid');
-  if(!m){grid.innerHTML='';return;}
-  const ph=m.photos[curFase];
-  if(!ph.length){grid.innerHTML=`<div class="foto-empty">Geen foto's voor deze fase.</div>`;return;}
-  grid.innerHTML=ph.map((src,i)=>`<div class="foto-item"><img src="${src}" alt="foto"><button class="foto-del" onclick="delFoto(${i})">✕</button></div>`).join('');
-}
-function delFoto(i){const m=getMank();if(!m)return;m.photos[curFase].splice(i,1);saveDB();updateFaseCounts();renderFotoGrid();}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 1rem/1.6 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
 
-document.getElementById('faseTabs').addEventListener('click',e=>{
-  const tab=e.target.closest('.ftab');if(!tab||!tab.dataset.fase)return;
-  curFase=tab.dataset.fase;
-  document.querySelectorAll('.ftab').forEach(t=>t.classList.toggle('on',t.dataset.fase===curFase));
-  renderFotoGrid();
-});
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #6541bd; outline-offset: 5px; }
+    section[id] { scroll-margin-top: 1rem; }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    .skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); }
+    .skip:focus { transform: none; background: white; padding: .5rem; }
 
-document.getElementById('fotoUpload').addEventListener('change',function(){
-  const m=getMank();if(!m)return;
-  const files=Array.from(this.files);if(!files.length)return;
-  let done=0;
-  files.forEach(file=>{
-    const reader=new FileReader();
-    reader.onload=async e=>{
-      const compressed=await compressImage(e.target.result,1200,1200,0.72);
-      m.photos[curFase].push(compressed);
-      done++;
-      if(done===files.length){saveDB();updateFaseCounts();renderFotoGrid();toast(files.length+" foto's toegevoegd!");}
-    };
-    reader.readAsDataURL(file);
-  });
-  this.value='';
-});
+    header { border-bottom: var(--line); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .6rem 1.5rem;
+      padding-block: 1rem;
+    }
+    .brand {
+      font-size: 1.65rem;
+      font-weight: 950;
+      letter-spacing: -.08em;
+      text-decoration: none;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+    nav a { font-weight: 750; text-underline-offset: .25em; }
+    nav a:hover { text-decoration-thickness: 3px; }
 
-document.getElementById('btnSaveMank').onclick=()=>{
-  const m=getMank();if(!m)return;
-  m.desc=document.getElementById('inpMankDesc').value.trim();
-  m.status=document.getElementById('inpMankStatus').value;
-  saveDB();renderDetail();
-  document.getElementById('modalMank').classList.add('hidden');
-  toast('Mankament opgeslagen!');
-};
-document.getElementById('btnDelMank').onclick=()=>{
-  if(!confirm('Mankament verwijderen?'))return;
-  const p=getProj();if(!p)return;
-  p.manks=p.manks.filter(m=>m.id!==curMankId);
-  saveDB();renderDetail();
-  document.getElementById('modalMank').classList.add('hidden');
-  toast('Mankament verwijderd.');
-};
+    .hero {
+      background: var(--pink);
+      border-bottom: var(--line);
+      padding-block: clamp(3rem, 8vw, 7rem);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .eyebrow {
+      margin: 0 0 .85rem;
+      font-size: .8rem;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1; letter-spacing: -.055em; }
+    h1 { font-size: clamp(3rem, 7.7vw, 7rem); font-weight: 950; }
+    h2 { font-size: clamp(2.4rem, 5.2vw, 4.65rem); font-weight: 900; }
+    h3 { font-size: 1.9rem; }
+    .lead { max-width: 47ch; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .btn {
+      display: inline-block;
+      width: fit-content;
+      padding: .7rem 1.05rem;
+      border: var(--line);
+      border-radius: .6rem;
+      color: var(--ink);
+      background: var(--green);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 850;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
 
-// ══ NIEUW PROJECT ══
-function openNewProjModal(){
-  newProjFoto='';
-  document.getElementById('projFotoPreview').classList.add('hidden');
-  document.getElementById('projFotoEmpty').classList.remove('hidden');
-  document.getElementById('projFotoPreview').src='';
-  document.getElementById('inpProjName').value='';
-  document.getElementById('inpProjLoc').value='';
-  document.getElementById('modalProj').classList.remove('hidden');
-}
-document.getElementById('projFotoInput').addEventListener('change',function(){
-  if(!this.files[0])return;
-  const reader=new FileReader();
-  reader.onload=async e=>{
-    newProjFoto=await compressImage(e.target.result,900,600,0.78);
-    document.getElementById('projFotoPreview').src=newProjFoto;
-    document.getElementById('projFotoPreview').classList.remove('hidden');
-    document.getElementById('projFotoEmpty').classList.add('hidden');
-  };
-  reader.readAsDataURL(this.files[0]);
-  this.value='';
-});
-document.getElementById('btnCreateProj').onclick=()=>{
-  const name=document.getElementById('inpProjName').value.trim();
-  const loc=document.getElementById('inpProjLoc').value.trim();
-  if(!name){alert('Vul een projectnaam in.');return;}
-  const proj={id:uid(),name,location:loc,foto:newProjFoto,map:'',manks:[],createdAt:new Date().toISOString()};
-  DB.projects.unshift(proj);
-  saveDB();
-  document.getElementById('modalProj').classList.add('hidden');
-  renderDashboard();
-  toast('Project aangemaakt en opgeslagen!');
-};
-document.getElementById('inpProjName').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('btnCreateProj').click();});
+    .poster {
+      display: grid;
+      min-height: clamp(16rem, 32vw, 25rem);
+      place-items: center;
+      overflow: hidden;
+      border: var(--line);
+      border-radius: 1.25rem;
+      background: var(--purple);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+    .poster svg { width: 100%; height: auto; display: block; }
 
-// ══ PLATTEGROND UPLOAD ══
-document.getElementById('mapUpload').addEventListener('change',function(){
-  const p=getProj();if(!p){alert('Open eerst een project.');this.value='';return;}
-  if(!this.files[0])return;
-  const reader=new FileReader();
-  reader.onload=async e=>{
-    p.map=await compressImage(e.target.result,2400,2400,0.78);
-    saveDB();renderDetail();toast('Plattegrond geladen en opgeslagen!');
-  };
-  reader.readAsDataURL(this.files[0]);
-  this.value='';
-});
+    .section { padding-block: clamp(3rem, 7vw, 6rem); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+      border: var(--line);
+      border-radius: 1rem;
+      background: var(--tone);
+    }
+    .card p { margin-bottom: 1.5rem; }
+    .card a { margin-top: auto; font-weight: 800; text-underline-offset: .25em; }
+    .symbol {
+      display: grid;
+      width: 3.5rem;
+      aspect-ratio: 1;
+      place-items: center;
+      margin-bottom: 1.25rem;
+      border: var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+    .about { border-block: var(--line); background: var(--green); }
+    .about p, .contact p { max-width: 60ch; }
+    .contact .btn { background: var(--pink); }
+    footer { border-top: var(--line); padding-block: 1.25rem; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+    .footer-row p { margin: 0; }
 
-// ══ PDF ══
-function buildReport(){
-  const p=getProj();if(!p)return'';
-  const date=new Date().toLocaleDateString('nl-NL',{day:'2-digit',month:'long',year:'numeric'});
-  let h=`<h2>${esc(p.name)}</h2><div class="r-meta">Locatie: ${esc(p.location||'–')} &nbsp;·&nbsp; Datum: ${date} &nbsp;·&nbsp; ${p.manks.length} mankamenten</div>`;
-  if(!p.manks.length)return h+'<p style="color:#9aa0a6;font-size:13px">Nog geen mankamenten.</p>';
-  p.manks.forEach((m,i)=>{
-    const sp=m.status==='Gereed'?'sp-ger':m.status==='In uitvoering'?'sp-uit':'sp-open';
-    h+=`<div class="r-ticket"><div class="r-th"><strong>Mankament ${i+1} — Deel ${m.quad+1} (${QL[m.quad]})</strong><span class="status-pill ${sp}">${esc(m.status)}</span></div><div class="r-desc">${esc(m.desc||'Geen omschrijving')}</div>`;
-    ['start','middle','end'].forEach(f=>{
-      const ph=m.photos[f];
-      h+=`<div class="r-fase-title">${f==='start'?'Start':f==='middle'?'Midden':'Einde'} (${ph.length} foto's)</div>`;
-      if(ph.length)h+=`<div class="r-fotos">${ph.slice(0,6).map(s=>`<img src="${s}">`).join('')}</div>`;
-      else h+=`<div style="font-size:11px;color:#9aa0a6;margin-bottom:4px">Geen foto's</div>`;
-    });
-    h+=`</div>`;
-  });
-  return h;
-}
-document.getElementById('btnPdf').onclick=()=>{
-  const p=getProj();if(!p)return;
-  document.getElementById('rBody').innerHTML=buildReport();
-  document.getElementById('modalPdf').classList.remove('hidden');
-};
-document.getElementById('btnDlPdf').onclick=async()=>{
-  const p=getProj();if(!p)return;
-  toast('PDF wordt gegenereerd...');
-  try{
-    const wrap=document.getElementById('rBody');
-    const canvas=await html2canvas(wrap,{scale:2,backgroundColor:'#fff',useCORS:true});
-    const img=canvas.toDataURL('image/png');
-    const{jsPDF}=window.jspdf;
-    const pdf=new jsPDF('p','mm','a4');
-    const pw=210,ph=297,m=10,iw=pw-m*2,ih=canvas.height*iw/canvas.width;
-    let rem=ih,yp=m;
-    pdf.addImage(img,'PNG',m,yp,iw,ih);rem-=(ph-m*2);
-    while(rem>0){yp=rem-ih+m;pdf.addPage();pdf.addImage(img,'PNG',m,yp,iw,ih);rem-=(ph-m*2);}
-    pdf.save(p.name+'-rapport.pdf');toast('PDF gedownload!');
-  }catch(e){alert('PDF fout: '+e.message);}
-};
+    @media (max-width: 740px) {
+      .hero-grid, .cards { grid-template-columns: 1fr; }
+      .poster { max-width: 30rem; }
+    }
 
-// ══ MODAL HELPERS ══
-document.addEventListener('click',e=>{
-  const cb=e.target.closest('[data-close]');
-  if(cb){document.getElementById(cb.dataset.close).classList.add('hidden');return;}
-  if(e.target.classList.contains('overlay'))e.target.classList.add('hidden');
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay').forEach(o=>o.classList.add('hidden'));});
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body id="boven">
+  <a class="skip" href="#inhoud">Direct naar inhoud</a>
 
-// ══ INIT ══
-renderDashboard();
-</script>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#boven" aria-label="SoulClap, naar boven">SoulClap.</a>
+      <nav aria-label="Hoofdnavigatie">
+        <a href="#workshops">Workshops</a>
+        <a href="#over">Over SoulClap</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhoud" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-titel">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Creatieve workshops voor jongeren</p>
+          <h1 id="hero-titel">Maak iets<br>van jezelf.</h1>
+          <p class="lead">
+            Teken met letters, speel met kleur of breng je eigen verhaal tot leven.
+            Bij SoulClap ga je zelf aan de slag.
+          </p>
+          <a class="btn" href="#workshops">Bekijk de workshops →</a>
+        </div>
+
+        <div class="poster" aria-hidden="true">
+          <svg viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#181719" stroke-width="4" stroke-linejoin="round">
+              <path d="M66 242C19 180 53 89 139 57c81-31 125 15 170 21 86 13 115 56 96 119-19 65-96 132-172 138C161 341 102 291 66 242Z" fill="#daff64"/>
+              <path d="M220 25l19 96 87-47-51 88 96 19-96 19 51 88-87-47-19 96-19-96-87 47 51-88-96-19 96-19-51-88 87 47Z" fill="#ff9dcc"/>
+              <circle cx="220" cy="181" r="52" fill="#fffaf0"/>
+              <path d="M199 191q21 27 42 0" fill="none" stroke-linecap="round"/>
+            </g>
+            <circle cx="202" cy="172" r="5" fill="#181719"/>
+            <circle cx="238" cy="172" r="5" fill="#181719"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="workshops" aria-labelledby="workshops-titel">
+      <p class="eyebrow">Het aanbod</p>
+      <h2 id="workshops-titel">Kies je workshop</h2>
+
+      <div class="cards">
+        <article class="card" style="--tone: var(--purple)">
+          <div class="symbol" aria-hidden="true" lang="ar">أ</div>
+          <h3>Arabisch alfabet</h3>
+          <p>Ontdek de vormen van Arabische letters en gebruik ze als vertrekpunt voor je eigen ontwerp.</p>
+          <a href="#contact" aria-label="Vraag naar de workshop Arabisch alfabet">Vraag naar deze workshop →</a>
+        </article>
+
+        <article class="card" style="--tone: var(--pink)">
+          <div class="symbol" aria-hidden="true">✷</div>
+          <h3>Graffiti</h3>
+          <p>Speel met letters, kleur en vorm. Begin met een schets en geef je idee een eigen stijl.</p>
+          <a href="#contact" aria-label="Vraag naar de workshop graffiti">Vraag naar deze workshop →</a>
+        </article>
+
+        <article class="card" style="--tone: var(--green)">
+          <div class="symbol" aria-hidden="true">▶</div>
+          <h3>AI-animatiefilm</h3>
+          <p>Bedenk een kort verhaal en ontdek hoe je met AI beelden kunt maken voor een animatie.</p>
+          <a href="#contact" aria-label="Vraag naar de workshop AI-animatiefilm">Vraag naar deze workshop →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="over" aria-labelledby="over-titel">
+      <div class="wrap">
+        <p class="eyebrow">Over SoulClap</p>
+        <h2 id="over-titel">Van idee naar eigen werk</h2>
+        <p class="lead">
+          SoulClap draait om zelf maken. Met letters, kleur of bewegend beeld
+          geef je vorm aan je eigen ideeën en zie je hoe anderen dat aanpakken.
+        </p>
+      </div>
+    </section>
+
+    <section class="section wrap contact" id="contact" aria-labelledby="contact-titel">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-titel">Een workshop aanvragen?</h2>
+      <p class="lead">
+        Mail ons welke workshop je op het oog hebt, voor hoeveel deelnemers
+        en op welke locatie. Vermeld ook je voorkeursdatum als die al bekend is.
+      </p>
+      <!-- Vervang contact@example.com door het echte e-mailadres. -->
+      <a class="btn" href="mailto:contact@example.com?subject=Workshops%20SoulClap">Stuur een e-mail →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <p>© SoulClap</p>
+      <a href="#boven">Terug naar boven ↑</a>
+    </div>
+  </footer>
 </body>
 </html>
